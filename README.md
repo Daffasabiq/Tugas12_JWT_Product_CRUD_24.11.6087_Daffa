@@ -120,7 +120,7 @@ merender halaman, ia mengecek apakah `accessToken` ada di `localStorage`.
 Kalau tidak ada, ia mengarahkan (`<Navigate>`) ke `/login` alih-alih
 menampilkan halaman produk.
 
-## 📝 Contoh Poin Kesimpulan (boleh dipakai/dikembangkan di laporan)
+## 📝  Kesimpulan
 
 1. JWT memungkinkan autentikasi stateless — server tidak perlu menyimpan
    session, cukup memverifikasi tanda tangan token pada setiap request.
