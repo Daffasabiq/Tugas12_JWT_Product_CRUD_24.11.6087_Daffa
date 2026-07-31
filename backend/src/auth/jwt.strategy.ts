@@ -1,0 +1,21 @@
+import { Injectable } from '@nestjs/common';
+import { PassportStrategy } from '@nestjs/passport';
+import { ExtractJwt, Strategy } from 'passport-jwt';
+import { ConfigService } from '@nestjs/config';
+
+@Injectable()
+export class JwtStrategy extends PassportStrategy(Strategy) {
+  constructor(configService: ConfigService) {
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      ignoreExpiration: false,
+      secretOrKey: configService.get<string>('JWT_SECRET') || 'secretKey',
+    });
+  }
+
+  // payload adalah isi token yang sudah didekode & diverifikasi
+  // hasil return di sini akan menjadi req.user
+  async validate(payload: { sub: number; email: string; name: string }) {
+    return { id: payload.sub, email: payload.email, name: payload.name };
+  }
+}
