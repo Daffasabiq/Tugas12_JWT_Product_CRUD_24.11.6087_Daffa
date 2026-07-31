@@ -16,7 +16,7 @@ import { UpdateProductDto } from './dto/update-product.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('api/v1/products')
-@UseGuards(JwtAuthGuard) // Semua endpoint di controller ini wajib membawa JWT
+@UseGuards(JwtAuthGuard) 
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
